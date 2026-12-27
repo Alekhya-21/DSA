@@ -1,22 +1,25 @@
-from collections import defaultdict
+from collections import deque
 class Solution:
     def findCircleNum(self, isConnected: List[List[int]]) -> int:
-        graph=defaultdict(list)
-        m=len(isConnected)
-        n=len(isConnected[0])
-        count=0
-        visited=set()
-        for i in range(m):
+        n=len(isConnected)
+        graph=[[] for _ in range(n)]
+        for i in range(n):
             for j in range(n):
-                if isConnected[i][j]==1 and i!=j:
+                if isConnected[i][j]==1:
                     graph[i].append(j)
-        def dfs(graph,i,visited):
-            visited.add(i)
-            for neighbor in graph[i]:
-                if neighbor not in visited:
-                    dfs(graph,neighbor,visited)
-        for i in range(m):
-            if i not in visited:
+        visited=[0]*n
+        count=0
+        for i in range(n):
+            if visited[i]==0:
                 count+=1
-                dfs(graph,i,visited)
+                visited[i]=1
+                queue=deque([i])
+                while queue:
+                    node=queue.popleft()
+                    for neigh in graph[node]:
+                        if visited[neigh]==0:
+                            visited[neigh]=1
+                            queue.append(neigh)
         return count
+
+        
